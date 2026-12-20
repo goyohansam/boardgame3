@@ -144,7 +144,7 @@
       $('gateText').textContent = '파이어베이스 콘솔에서 보안 규칙(firestore.rules)을 게시하고, 익명 로그인을 켠 뒤 다시 열어 주세요.';
     } else if (kind === 'no') {
       $('gateTitle').textContent = '선생님 번호 정하기';
-      $('gateText').textContent = '처음 한 번만 정해요. 8글자 이상으로, 학생들이 알 수 없는 것으로 정해 주세요.';
+      $('gateText').textContent = '처음 한 번만 정해요. 4글자 이상으로, 학생들이 알 수 없는 것으로 정해 주세요.';
     } else {
       $('gateTitle').textContent = '선생님 번호';
       $('gateText').textContent = '선생님 번호를 넣어 주세요.';
@@ -158,7 +158,7 @@
     var say = function (t) { $('gateErr').textContent = t; $('gateErr').hidden = false; };
     try {
       if (kind === 'no') {
-        if (code.length < 8) return say('8글자 이상으로 정해 주세요.');
+        if (code.length < 4) return say('4글자 이상으로 정해 주세요.');
         if (code !== $('code2').value) return say('두 칸의 번호가 달라요.');
         await api.setSecret(code);
       }
