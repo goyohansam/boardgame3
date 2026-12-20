@@ -1,0 +1,53 @@
+rules_version = '2';
+// 보드게임 영상 놀이터 보안 규칙
+// · 학생: 보드게임 목록을 누구나 "읽기만" 한다(로그인 없음).
+// · 선생님: 선생님 번호를 맞힌 기기(teachers/{기기} 문서가 있으면 선생님)만 추가·고치기·지우기를 한다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function isTeacher() {
+      return signedIn() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid));
+    }
+
+    // ── 보드게임(게임 하나 = 문서 한 장) ──
+    match /games/{id} {
+      function okGame() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'videos', 'at'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 30
+          && d.videos is list && d.videos.size() >= 1 && d.videos.size() <= 5
+          && d.at == request.time;
+      }
+      allow read: if true;
+      allow create, update: if isTeacher() && okGame();
+      allow delete: if isTeacher();
+    }
+
+    // ── 선생님 ──
+    // 선생님 번호는 알아볼 수 없게 바꾼 글자(hash)로만 저장한다.
+    // 번호가 아직 없을 때(맨 처음 한 번)는 누구나 정할 수 있다 → 규칙을 게시하자마자 선생님이 teacher.html 에서 먼저 정할 것.
+    match /admin/secret {
+      allow get: if isTeacher();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['hash'])
+        && request.resource.data.hash is string && request.resource.data.hash.size() == 64;
+    }
+    // "선생님 번호가 정해졌어요" 표시(번호와 함께 한 번만 만들어짐)
+    match /admin/ready {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && existsAfter(/databases/$(database)/documents/admin/secret)
+        && request.resource.data.keys().hasOnly(['at']);
+    }
+    // 선생님 기록: 번호가 맞아야만 만들어진다
+    match /teachers/{uid} {
+      allow get: if me(uid);
+      allow create, update: if me(uid)
+        && request.resource.data.keys().hasOnly(['codeHash', 'at'])
+        && request.resource.data.codeHash == get(/databases/$(database)/documents/admin/secret).data.hash;
+      allow delete: if me(uid);
+    }
+  }
+}

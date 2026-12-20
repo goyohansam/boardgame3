@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>선생님 방 — 보드게임 영상 놀이터</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=__V__">
+</head>
+<body class="teacher">
+
+<div class="thead">
+  <h1>🎲 선생님 방</h1>
+  <div class="links">
+    <a class="btn small" href="index.html">학생 화면 보기</a>
+    <button id="leave" class="btn small" type="button" hidden>나가기</button>
+  </div>
+</div>
+
+<main>
+  <p id="wait" class="note">여는 중이에요…</p>
+
+  <!-- 선생님 번호 -->
+  <section id="gate" class="box" hidden>
+    <h2 id="gateTitle"></h2>
+    <p id="gateText"></p>
+    <form id="gateForm">
+      <input id="code" class="field" type="password" autocomplete="off" aria-label="선생님 번호">
+      <input id="code2" class="field" type="password" autocomplete="off" aria-label="선생님 번호 한 번 더" placeholder="한 번 더" hidden style="margin-top:10px">
+      <div class="actions"><button class="btn go" type="submit">들어가기</button></div>
+      <p id="gateErr" class="err" hidden></p>
+    </form>
+  </section>
+
+  <div id="room" hidden>
+    <p id="localTip" class="tip" hidden>
+      지금은 <b>체험판</b>이에요. 여기서 추가한 보드게임은 <b>이 컴퓨터에서만</b> 보여요.
+      학생 기기에서도 보이게 하려면 파이어베이스 연결이 필요해요(README 참고).
+    </p>
+
+    <!-- 추가·고치기 -->
+    <section class="box">
+      <h2 id="formTitle">보드게임 추가하기</h2>
+      <form id="form">
+        <label for="name">보드게임 이름</label>
+        <input id="name" class="field" maxlength="30" placeholder="예: 할리갈리" autocomplete="off">
+        <label>방법 영상 (유튜브 주소)</label>
+        <div id="videos"></div>
+        <button id="more" class="btn small" type="button">+ 영상 하나 더</button>
+        <p id="err" class="err" hidden></p>
+        <div class="actions">
+          <button id="save" class="btn go" type="submit">저장하기</button>
+          <button id="cancel" class="btn" type="button" hidden>그만두기</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 목록 -->
+    <section class="box">
+      <h2 id="listTitle">보드게임 목록</h2>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/config.js?v=__V__"></script>
+<script src="js/common.js?v=__V__"></script>
+<script src="js/teacher.js?v=__V__"></script>
+</body>
+</html>

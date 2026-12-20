@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보드게임 영상 놀이터</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=__V__">
+</head>
+<body class="student">
+
+<!-- 첫 화면: 보드게임 고르기 -->
+<div id="home">
+  <header class="top">
+    <h1><span class="dice" aria-hidden="true">🎲</span>보드게임 영상 놀이터</h1>
+    <p class="sub">하고 싶은 보드게임을 눌러 보세요!</p>
+  </header>
+  <main>
+    <div id="searchBox" class="search" hidden>
+      <input id="q" type="search" placeholder="🔍 게임 이름 찾기" autocomplete="off" aria-label="게임 이름 찾기">
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="note" class="note" hidden></p>
+  </main>
+  <footer><a href="teacher.html">선생님 방</a></footer>
+</div>
+
+<!-- 영상 화면 -->
+<div id="player" hidden>
+  <div class="pbar">
+    <button id="back" class="btn back" type="button">← 다른 게임</button>
+    <h2 id="pname"></h2>
+  </div>
+  <div id="tabs" class="tabs" hidden></div>
+  <div class="frame">
+    <iframe id="yt" title="보드게임 방법 영상" referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <a id="out" class="out" target="_blank" rel="noopener">영상이 안 나오면 여기를 눌러요 ↗</a>
+</div>
+
+<script src="js/config.js?v=__V__"></script>
+<script src="js/common.js?v=__V__"></script>
+<script src="js/student.js?v=__V__"></script>
+</body>
+</html>
