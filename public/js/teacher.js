@@ -10,7 +10,10 @@
   function fail(e) {
     console.error(e);
     $('wait').hidden = false;
-    $('wait').innerHTML = '열지 못했어요.<br>인터넷 연결을 확인하고 새로 고침해 주세요.';
+    var setup = /configuration-not-found|operation-not-allowed|admin-restricted/.test((e && e.code) || '');
+    $('wait').innerHTML = setup
+      ? '아직 준비가 덜 됐어요.<br>파이어베이스 콘솔 → Authentication에서<br>「익명」 로그인을 켠 뒤 새로 고침해 주세요.'
+      : '열지 못했어요.<br>인터넷 연결을 확인하고 새로 고침해 주세요.';
   }
 
   // ── 영상 주소 칸 ──
